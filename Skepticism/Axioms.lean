@@ -219,6 +219,10 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.totalRel_not_beliefPreserving
 #print axioms Skepticism.nonPreserving_escape
 #assert_standard_axioms Skepticism.nonPreserving_escape
+#print axioms Skepticism.oneSided_hasBelief_iff
+#assert_standard_axioms Skepticism.oneSided_hasBelief_iff
+#print axioms Skepticism.cogito_needs_beliefPreserving
+#assert_standard_axioms Skepticism.cogito_needs_beliefPreserving
 #print axioms Skepticism.hyperbolic_not_countsNecessary
 #assert_standard_axioms Skepticism.hyperbolic_not_countsNecessary
 #print axioms Skepticism.hyperbolic_escape

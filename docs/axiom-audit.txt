@@ -98,6 +98,8 @@
 'Skepticism.infallible_no_cogito' does not depend on any axioms
 'Skepticism.totalRel_not_beliefPreserving' does not depend on any axioms
 'Skepticism.nonPreserving_escape' does not depend on any axioms
+'Skepticism.oneSided_hasBelief_iff' does not depend on any axioms
+'Skepticism.cogito_needs_beliefPreserving' does not depend on any axioms
 'Skepticism.hyperbolic_not_countsNecessary' does not depend on any axioms
 'Skepticism.hyperbolic_escape' does not depend on any axioms
 'Skepticism.hyperbolic_thesis_true' does not depend on any axioms

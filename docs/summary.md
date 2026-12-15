@@ -109,8 +109,8 @@ itself, is believed and is true [`no_fourth_bin`].
    one situation, the thesis is false in every situation, including those where they do not
    believe it [`cannotKnow_false_if_believable`]. So the thesis can be true of a person only if
    that person could not possibly believe it [`cannotKnow_true_only_if_unbelievable`]. Taken
-   together, these results say that either the thesis is false, or no one could ever believe the
-   thesis [`cannotKnow_false_or_unbelievable`].
+   together, these results say that either the thesis is false, or the person could never believe
+   the thesis [`cannotKnow_false_or_unbelievable`].
 
 The theorem holds on the hallucination reading [`believing_cannotKnow_false_internal`], on the
 infallibility reading [`believing_cannotKnow_false_infallible`], on the probability reading with
@@ -207,15 +207,23 @@ survives and the theorem that states what it costs.
 
 **A standard on which not even necessary truths are certain.** Then a person can believe
 "nothing can be known for certain" and be right [`hyperbolic_escape`, `hyperbolic_not_countsNecessary`].
-The costs. First, the hallucination premise cannot be the reason for such doubt: it never reaches
+The consequences. First, the hallucination premise cannot be the reason for such doubt: it never reaches
 a necessary truth [`not_touched_of_necessary`], a true claim about one's own mind
 [`not_touched_of_internal`], or the thesis itself if it is true
 [`cannotKnow_not_touched_of_true`]. Second, the thesis becomes true of every person in every
-situation, whatever they believe and whatever the world is like [`hyperbolic_thesis_true`], so it
-rules out no way things could be [`hyperbolic_rules_out_nothing`]. Third, it gives the same verdict,
-"knows nothing", to a person who believes only what cannot possibly be false and to a person who
-believes something that cannot possibly be true [`hyperbolic_ignores_error`]. On that standard,
-the thesis no longer tells apart someone who is right from someone who is wrong.
+situation, whatever they believe and whatever the world is like [`hyperbolic_thesis_true`], so the
+thesis excludes no situation, as truths of logic also exclude none [`hyperbolic_rules_out_nothing`].
+Third, the standard gives the same verdict, "knows nothing", to a person who believes only what
+cannot possibly be false and to a person who believes something that cannot possibly be true
+[`hyperbolic_ignores_error`]. Whether these consequences count against such a standard is left to
+the reader. A finer-grained limit: in this model, a claim is the set of situations in which the
+claim is true, so two necessary truths cannot differ in how certain they are, and doubt that comes
+from possibly faulty reasoning is represented only in this extreme form [`hyperbolic_escape`].
+
+**The cogito on an indistinguishability reading.** If situations that are indistinguishable from
+the inside disagree about what the person believes, the cogito can fail on that reading
+[`cogito_needs_beliefPreserving`]; when such situations agree, the cogito holds
+[`cogito_relational`].
 
 **"I know nothing for certain" on the infallibility reading.** A person can believe it and be
 right [`infallible_escape`]. In the example the person does not believe they have a belief

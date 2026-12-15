@@ -25,6 +25,9 @@ some version of the skeptical thesis survives.
   in every situation of every frame and rules out no way things could be. (`Models` adds
   `hyperbolic_ignores_error`: it gives the same verdict to someone who cannot be wrong and to
   someone who believes a contradiction.)
+* `cogito_needs_beliefPreserving`: on an indistinguishability reading, the cogito can fail if
+  indistinguishable situations disagree about what the person believes; `cogito_relational` needs
+  them to agree.
 * `infallible_report_not_known`: on the infallibility reading, believing p and believing "I
   believe p" does not give certainty that one believes p. So `retreat_known` needs the
   hallucination reading.
@@ -98,6 +101,35 @@ theorem nonPreserving_escape :
   rcases hb with hb | hb
   · exact Bool.noConfusion hb
   · exact hb (fun v => hc v trivial)
+
+/-! ## The cogito needs indistinguishable situations to agree on beliefs -/
+
+/-- Two situations, each its own mental state. In mental state `true` the person believes exactly
+the claims true at `true`; in mental state `false` the person believes nothing. -/
+def oneSidedFrame : Frame.{0, 0} where
+  Sit := Bool
+  Mind := Bool
+  mind := id
+  bel := fun m φ => m = true ∧ ∀ v, φ v ↔ v = true
+
+theorem oneSided_hasBelief_iff (v : Bool) : HasBelief (F := oneSidedFrame) v ↔ v = true :=
+  ⟨fun ⟨_, h, _⟩ => h, fun h => ⟨fun u => u = true, h, fun _ => Iff.rfl⟩⟩
+
+/-- **The cogito can fail when situations that are indistinguishable from the inside disagree
+about what the person believes.** In `oneSidedFrame`, take the relation that makes every two
+situations indistinguishable. The person believes "I have a belief", but does not know it with
+certainty on that relation, because the relation links the situation to one in which the person
+has no beliefs. The relation does not preserve beliefs, so `cogito_relational` does not apply. -/
+theorem cogito_needs_beliefPreserving :
+    Believes (F := oneSidedFrame) HasBelief true ∧
+      ¬ Knows (F := oneSidedFrame) (relCert totalRel) HasBelief true ∧
+      ¬ BeliefPreserving (F := oneSidedFrame) totalRel := by
+  have hb : Believes (F := oneSidedFrame) HasBelief true := ⟨rfl, oneSided_hasBelief_iff⟩
+  refine ⟨hb, ?_, ?_⟩
+  · intro hk
+    exact Bool.noConfusion ((oneSided_hasBelief_iff false).mp (hk.2.2 false trivial))
+  · intro h
+    exact Bool.noConfusion ((h true false HasBelief trivial).mp hb).1
 
 /-! ## A standard on which nothing is certain -/
 

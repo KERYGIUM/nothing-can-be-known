@@ -1,36 +1,92 @@
 # "Nothing can be known for certain": a machine-checked analysis
 
-## The result
+## The results
 
-> **Either "nothing can be known for certain" is false, or no one could ever believe it**
-> (`cannotKnow_false_or_unbelievable`). People do believe the sentence, so the sentence is false.
+**1. The retreat leads to the cogito.** Suppose someone says "Nothing can be known for certain,
+and that is my belief." Saying "that is my belief" sincerely means believing the report "I believe
+this", and one inference takes the speaker from "I believe this" to "I have a belief" (`retreat_gives_cogito`,
+`retreat_conditional_necessary`). Whoever believes that they have a belief knows that claim for
+certain, because believing "I have a belief" makes the claim true (`hasBelief_infallible`,
+`cogito_infallible`, `cogito_internal`). So "nothing can be known for certain" is false of that
+person (`retreat_refutes_infallible`, `cogito_refutes_infallible`, `cogito_refutes_internal`). On
+the hallucination reading the same holds for the softer ways of speaking, such as "it only appears
+so to me", "I'm unsure" and "for all I can tell, it might be": whatever such a hedge is about, the
+hedge is a claim about the speaker's own mind, and a hedge held truly is known for certain
+(`hedges_internal_for_every_claim`, `true_belief_about_self_refutes`). The core of this route is
+old: Augustine and Descartes argued that a thinker cannot be wrong that they think. What this
+project adds is the bookkeeping, which traces each kind of retreat to a claim of this kind.
 
-If anyone could believe the sentence, the sentence is false in every situation
-(`cannotKnow_false_if_believable`). Independently of that result, anyone who believes that they
-have a belief knows something for certain (`cogito_internal`, `cogito_infallible`). All proofs are
-machine-checked in Lean 4, with no `sorry` and no axiom beyond Lean's three standard axioms. The
-central theorems `cannotKnow_false_if_believable`, `cogito_internal` and `cogito_infallible` use
-no axioms at all. The theorem `cannotKnow_false_or_unbelievable` uses only the standard axioms,
-because its proof uses the law of excluded middle: the sentence is either true or false
+**2. The sentence refutes itself for anyone whose standard of certainty counts what cannot
+possibly be false as certain.** On such a standard, either the sentence is false, or the person
+whose knowledge the sentence is about could never believe the sentence
+(`cannotKnow_false_or_unbelievable`). If that person could believe the sentence in even one
+situation, the sentence is false in every situation (`cannotKnow_false_if_believable`). Two common
+readings of "certain" count what cannot possibly be false as certain because of what the readings
+mean: the reading "no hallucination could make it false" (`internalCert_countsNecessary`) and the
+reading "I could not believe it and be wrong" (`infallibleCert_countsNecessary`).
+
+**3. Which result applies depends on the person's reason for doubting.**
+
+- If the reason is "I could be hallucinating", the reason supports only the narrower claim
+  "nothing about the outside world can be known for certain" (`restricted_thesis_true_internal`).
+  A hallucination never makes a necessary truth false, never makes a true claim about one's own
+  mind false, and never reaches the sentence "nothing can be known for certain" itself
+  (`not_touched_of_necessary`, `not_touched_of_internal`, `cannotKnow_not_touched_of_true`).
+- A person who holds the full sentence anyway needs a different reason, such as "my own reasoning
+  might be faulty". On that reason, a truth that cannot possibly be false need not be certain, so
+  result 2 may not apply. The main model cannot fully represent that reason, because the main
+  model identifies a claim with the situations in which the claim is true, so two necessary truths
+  cannot differ in how certain they are. The only version of that reason the main model contains is
+  the extreme standard on which nothing at all is certain (`hyperbolic_escape`). Result 1 does not
+  depend on the premise of result 2.
+- Result 1 has its own limit. On the hallucination reading, the cogito needs situations that look
+  the same from the inside to agree on what the person believes (`cogito_relational`). If a person
+  cannot always tell from the inside what they believe, for example cannot tell believing from
+  merely entertaining an idea, the cogito can fail on that reading
+  (`cogito_needs_beliefPreserving`). On the reading "I could not believe it and be wrong", the
+  cogito needs no such condition (`cogito_infallible`).
+
+**4. The proofs are short.** As with any self-refutation argument, the logic does little of the
+work, and the premises do most of it. The premises are listed next, so that each premise can be
+accepted or rejected on its own.
+
+## What the proofs rest on
+
+The cogito route (result 1) rests on three premises:
+
+1. Knowing something for certain means believing something true that is certain for you
+   (`Knows`).
+2. A claim that cannot be believed falsely counts as certain (`infallibleCert`), or, on the
+   hallucination reading, a true fact about one's own mind is certain (`internal_certain`).
+3. For the retreat version, the person draws the inference from "I believe this" to "I have a
+   belief" (`retreat_gives_cogito`).
+
+The cogito theorems use no axioms at all, not even the law of excluded middle
 ([`docs/axiom-audit.txt`](docs/axiom-audit.txt)).
 
-## What the proof rests on
+The self-refutation route (result 2) rests on four premises:
 
-1. The proof uses classical logic, in which a claim and its denial cannot both be true and one of
-   the two is true.
-2. Knowing something for certain means believing something true that is certain for you, and that
-   meaning is the one the sentence's own words carry (`Knows`).
+1. Classical logic, in which a claim and its denial cannot both be true and one of the two is
+   true.
+2. Knowing something for certain means believing something true that is certain for you
+   (`Knows`).
 3. Anything that cannot possibly be false, such as 2 + 2 = 4, counts as certain
    (`CountsNecessaryCertain`).
-4. Someone could believe the sentence.
+4. The person could believe the sentence.
 
-If someone adds a further requirement to "knowing for certain", such as having good reasons, the
-results still hold, provided that truths which cannot possibly be false, such as 2 + 2 = 4, meet
-that requirement (`knows_and`, `countsNecessaryCertain_and`). A standard of certainty on which
-nothing is certain, not even 2 + 2 = 4, makes the sentence true of everyone
-(`hyperbolic_thesis_true`). On such a standard the sentence rules out nothing
-(`hyperbolic_rules_out_nothing`), and the sentence fails to tell apart someone who is right from
-someone who is wrong (`hyperbolic_ignores_error`).
+The theorem `cannotKnow_false_if_believable` uses no axioms. The either/or form
+`cannotKnow_false_or_unbelievable` uses only Lean's three standard axioms, because its proof uses
+the law of excluded middle.
+
+If someone adds a further requirement to "knowing for certain", such as having good reasons,
+result 2 still holds, provided that truths which cannot possibly be false meet that requirement
+(`knows_and`, `countsNecessaryCertain_and`). On a standard on which nothing is certain, not even
+2 + 2 = 4, the sentence is true of everyone in every situation (`hyperbolic_thesis_true`). On that
+standard the sentence excludes no situation, as truths of logic also exclude none
+(`hyperbolic_rules_out_nothing`), and the standard gives the same verdict, "knows nothing", to a
+person who believes only what cannot possibly be false and to a person who believes an
+impossibility (`hyperbolic_ignores_error`). Whether these consequences count against such a
+standard is left to the reader.
 
 > **Scope.** The results concern the sentence "nothing can be known for certain" as stated.
 > "Knowing something for certain" is taken to mean believing something true that is certain for
@@ -88,12 +144,12 @@ only about how things appear and with no beliefs at all (`urbane_pyrrhonian`,
 `rustic_pyrrhonian`). The price of Pyrrhonism is that a Pyrrhonist may believe nothing that the
 Pyrrhonist's own inner state leaves open (`pyrrhonist_no_open_belief`). The third surviving
 position is the hyperbolic standard, on which nothing is certain, not even 2 + 2 = 4. On the
-hyperbolic standard the sentence can be believed truly (`hyperbolic_escape`), but the sentence is
-true of everyone in every situation, rules out nothing, and fails to tell apart someone who is
-right from someone who is wrong (`hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`,
-`hyperbolic_ignores_error`).
+hyperbolic standard the sentence can be believed truly (`hyperbolic_escape`); the consequences of
+that standard are listed above.
 
-These three positions are not refuted here. The project proves the price of each one.
+These three positions are not refuted here. The project proves the price of each one. A person
+whose reason for doubting is that their own reasoning might be faulty falls outside what the main
+model can fully represent (result 3).
 
 ## The position examined
 
@@ -110,7 +166,8 @@ hallucination as its ground.
 Two labels are used below. **N** is the claim "Nothing can be known for certain." **M** is the
 claim "I believe N": the retreat "it's just my belief". "Knowing for certain" means what people
 who hold N mean by it: believing something true with no possibility of being wrong. The
-theorem behind each headline is named in brackets.
+theorem behind each headline is named in brackets. Headlines 1 to 4 and 7 assume a standard of
+certainty that counts what cannot possibly be false as certain (result 2 above).
 
 ### N and the retreat to belief
 
@@ -122,8 +179,8 @@ theorem behind each headline is named in brackets.
 2. **N can be true of a person only if that person could not possibly believe it.** If believing
    N is possible for the person in even one situation, N is false in every situation, including
    those in which they do not believe it [`cannotKnow_false_if_believable`,
-   `cannotKnow_true_only_if_unbelievable`]. So either N is false, or no one could ever believe N
-   [`cannotKnow_false_or_unbelievable`].
+   `cannotKnow_true_only_if_unbelievable`]. So either N is false, or the person could never
+   believe N [`cannotKnow_false_or_unbelievable`].
 3. **"N, and that's just my belief" can never be true.** Calling N a belief instead of knowledge
    changes nothing: the trouble is not a claim to know, but that a true belief in N would
    automatically be certain knowledge. This holds whether "certain" means "no hallucination could
@@ -229,13 +286,12 @@ unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGive
 24. **The holder's own definition: believing something true, with certainty, is knowing it.**
     Adding further conditions to knowing changes the results only if the added condition can fail
     even for logic and arithmetic [`knows_and`, `countsNecessaryCertain_and`].
-25. **If "certain" is set so high that not even logic meets it, N survives, at a price.** N is then
-    true of every person in every situation, whatever they believe and whatever the world is like
-    [`hyperbolic_thesis_true`]. It rules out no way things could be [`hyperbolic_rules_out_nothing`].
-    And it gives the same verdict, "knows nothing", to a person who believes only what cannot
-    possibly be false and to a person who believes something that cannot possibly be true
-    [`hyperbolic_ignores_error`]. On that standard, N no longer tells apart someone who is right
-    from someone who is wrong.
+25. **If "certain" is set so high that not even logic meets it, N survives.** N is then true of
+    every person in every situation, whatever they believe and whatever the world is like
+    [`hyperbolic_thesis_true`]. N then excludes no situation, as truths of logic also exclude none
+    [`hyperbolic_rules_out_nothing`]. The standard gives the same verdict, "knows nothing", to a
+    person who believes only what cannot possibly be false and to a person who believes something
+    that cannot possibly be true [`hyperbolic_ignores_error`].
 
 ## Results by variant
 
@@ -252,14 +308,15 @@ unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGive
 |---|---|---|---|
 | **Negative dogmatism**: "I *know* nothing can be known for certain" | Impossible, on every standard whatever. | 1 | `not_knows_cannotKnow`, `not_knows_knowsNothing` |
 | **The root, stated with the retreat**: "Nothing can be known for certain, and that is my belief" | The sentence can never be true, on every standard that counts necessary truths as certain. | 1 | `retreat_sentence_inconsistent` |
-| **The root, held as a belief** | The belief is false whenever it is held. | 2 | `believing_cannotKnow_false` (+ `_internal`, `_infallible`, `_prob`, `_rel`), `cannotKnow_belief_implies_negation` |
+| **The root, held as a belief**, on a standard that counts what cannot possibly be false as certain | The belief is false whenever it is held. | 2 | `believing_cannotKnow_false` (+ `_internal`, `_infallible`, `_prob`, `_rel`), `cannotKnow_belief_implies_negation` |
 | **Knowledge needs more than certain true belief** (justification, proper basing) | The headline holds whenever necessary truths meet the extra condition. If they do not, the thesis can survive, as on the hyperbolic standard below; if the reason is that *no* belief meets the condition, it is an undermining thesis (below). | 2 (when the condition holds of necessary truths) | `knows_and`, `countsNecessaryCertain_and`; `hyperbolic_escape` |
 | **"Probably nothing can be known"** (coherent credences) | Credence in the thesis must be the top value or the bottom value. With the top value plus belief, the headline theorem applies. | 1 | `thesis_credence_extreme`, `believing_cannotKnow_false_prob` |
 | **First person, "I know nothing for certain"**, hallucination reading | False whenever believed; "…and that is my belief" can never be true. | 1 | `believing_knowsNothing_false`, `retreat_sentence_inconsistent_firstPerson`, `equivalence_refutes` |
 | Same, infallibility reading | Survives being believed. Falls for anyone who believes they have a belief, which a sincere "that is my belief" gives with one modus ponens. | 2 (given that inference) | `infallible_escape`; `cogito_refutes_infallible`, `retreat_refutes_infallible` |
 | Same, with a non-transitive "indistinguishable" (anti-luminosity) | Survives being believed. Falls for anyone who believes they have a belief. | 2 (given that belief) | `nonEquivalence_escape`; `cogito_refutes_relational` |
 | **Iterated retreat**: "I'm not certain even that I believe it" | Hallucination reading: "I believe that I believe it" and "I'm not certain I believe it" together imply "I don't believe it". Infallibility reading: survives. | 1 / survives | `second_retreat_collapses`, `retreat_known`; `infallible_report_not_known` |
-| **Hyperbolic standard**: not even necessary truths are certain | Survives. Costs: the hallucination premise cannot be its ground; N then holds of everyone always, rules out nothing, and gives the same verdict to someone who cannot be wrong as to someone who believes an impossibility. | 4 | `hyperbolic_escape`; `not_touched_of_necessary`, `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`, `hyperbolic_ignores_error` |
+| **The root, held because one's own reasoning might be faulty** | Not fully represented: in the main model two necessary truths cannot differ in certainty, so the only version present is the hyperbolic standard below. The cogito route still applies. | — | `hyperbolic_escape`; `cogito_infallible` |
+| **Hyperbolic standard**: not even necessary truths are certain | Survives. The hallucination premise cannot be its ground. On this standard N holds of everyone always, excludes no situation, and gets the same verdict for someone who cannot be wrong as for someone who believes an impossibility. | 4 | `hyperbolic_escape`; `not_touched_of_necessary`, `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`, `hyperbolic_ignores_error` |
 | **Restricted thesis**: "nothing I could be hallucinating about can be known for certain" | Survives; it is true by definition. Its costs are proved (see the escape routes below). | 4 | `restricted_thesis_true_internal`, `restricted_thesis_true_infallible`, `restricted_position_consistent` |
 | **Pyrrhonism**: suspend judgement on everything one's mind leaves open | Survives; it does not hold the thesis. Cost: it may not believe any claim about the world that its mind leaves open. | 3 | `urbane_pyrrhonian`, `rustic_pyrrhonian`, `pyrrhonist_no_open_belief` |
 | **The mixed stance**: Pyrrhonist when challenged, believer otherwise | Contradiction. | 1 | `mixed_stance_inconsistent` |
@@ -280,9 +337,10 @@ unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGive
 | **"It's the same for everyone"** | True of the restricted thesis for every person, by definition (`restricted_thesis_true_internal`, stated for an arbitrary frame and person). It gives the skeptic no advantage: the same theorems apply to the opponent. The root thesis is false whenever believed, by anyone (`believing_cannotKnow_false`). |
 | **Probabilistic reasoning instead of deduction** | Root thesis: falls (`believing_cannotKnow_false_prob`, `thesis_credence_extreme`). Restricted thesis: survives, since probability needs no contingent certainty (`lewis_strong_fails`, `count_half`). |
 | **Suspend judgement instead of believing (Pyrrhonism)** | Survives (`urbane_pyrrhonian`, `rustic_pyrrhonian`). It forfeits belief in every claim one's mind leaves open (`pyrrhonist_no_open_belief`), so it cannot be combined with believing determinism (`mixed_stance_inconsistent'`). |
-| **Raise the standard so that even logic is uncertain** | Survives (`hyperbolic_escape`). It cannot then appeal to hallucination as its ground (`not_touched_of_necessary`). N becomes true of everyone in every situation (`hyperbolic_thesis_true`), rules out nothing (`hyperbolic_rules_out_nothing`), and no longer tells apart someone who cannot be wrong from someone who believes an impossibility (`hyperbolic_ignores_error`). |
+| **Raise the standard so that even logic is uncertain** | Survives (`hyperbolic_escape`). It cannot then appeal to hallucination as its ground (`not_touched_of_necessary`). N becomes true of everyone in every situation (`hyperbolic_thesis_true`), excludes no situation, as truths of logic also exclude none (`hyperbolic_rules_out_nothing`), and the standard no longer tells apart someone who cannot be wrong from someone who believes an impossibility (`hyperbolic_ignores_error`). |
 | **Retreat to a softer way of speaking** ("I'm unsure whether X", "it appears to me that X", "for all I can tell, X might be") | Whatever X is about, each hedge is a claim about oneself (`hedges_internal_for_every_claim`). Held truly, it is known for certain (`unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`), even when X is not (`tiger_contrast`), so N is false (`true_belief_about_self_refutes`). |
 | **Indistinguishability is not transitive (anti-luminosity)** | Saves only the first-person form, and only for someone who does not believe they have a belief (`nonEquivalence_escape`, `three_no_cogito`, `cogito_refutes_relational`). The root thesis still falls (`believing_cannotKnow_false_rel`). |
+| **"My own reasoning might be faulty"** | Not fully represented in the main model (result 3). The cogito route still applies (`cogito_infallible`). On an indistinguishability reading, the cogito needs indistinguishable situations to agree on what the person believes (`cogito_relational`, `cogito_needs_beliefPreserving`). |
 | **Simply accept the conclusion** | Classically: contradictory beliefs (`accepting_the_theorem`). In LP: denial stops excluding (`lp_denial_compatible`). |
 | **Hold oneself to believing only what is certain** | Then one cannot believe "I know nothing for certain" at all (`knowledge_norm_excludes_thesis`). |
 
@@ -298,6 +356,12 @@ Each item is a proved counterexample or limit.
   a non-transitive or belief-changing indistinguishability relation (`nonEquivalence_escape`,
   `nonPreserving_escape`).
 - **The second retreat survives on the infallibility reading** (`infallible_report_not_known`).
+- **In the main model, a claim is the set of situations in which the claim is true.** So every
+  necessary truth is the same claim, and two necessary truths cannot differ in how certain they
+  are. Doubt that comes from possibly faulty reasoning about necessary matters is represented only
+  in its extreme form (`hyperbolic_escape`).
+- **On an indistinguishability reading, the cogito can fail** if indistinguishable situations
+  disagree about what the person believes (`cogito_needs_beliefPreserving`).
 - **A standard on which nothing is certain makes the root thesis true and believable**
   (`hyperbolic_escape`). The hypothesis "necessary truths count as certain" cannot be dropped
   (`hyperbolic_not_countsNecessary`).
