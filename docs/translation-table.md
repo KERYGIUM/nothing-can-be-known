@@ -68,6 +68,21 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `fallibleCert` (`Models`) | `fun _ _ => True` | On the fallibilist standard, every claim is certain enough: knowledge is simply true belief. |
 | `LP.Accepted` (`Paraconsistent`) | `trueOnly ↦ True`, `both ↦ True`, `falseOnly ↦ False` | In LP, a claim is accepted if its value is true only or both. |
 
+## The finer-grained model (`Skepticism/FineGrained.lean`)
+
+| Lean name | Lean (definition) | English |
+|---|---|---|
+| `FFrame` (`FineGrained`) | a type of possible situations `Sit`, epistemic situations `Epi`, inner states `Mind`, sentences `Sent`; `poss : Sit → Epi`, `mind : Epi → Mind`, `holds : Epi → Sent → Prop`, `bel : Mind → Sent → Prop` | A fine-grained frame consists of the possible situations, the epistemic situations (the situations the person cannot rule out, some of which may be impossible), the sentences, the epistemic situation that each possible situation is, the person's inner state at each epistemic situation, which sentences hold at each epistemic situation, and what each inner state believes. |
+| `TrueAt s w` (`FineGrained`) | `F.holds (F.poss w) s` | A sentence is true at a possible situation if the sentence holds at that situation. |
+| `BelievesAt s w` (`FineGrained`) | `F.bel (F.mind (F.poss w)) s` | At a possible situation, the person believes a sentence if the person's inner state there includes believing the sentence. |
+| `NecessaryS s` (`FineGrained`) | `∀ w, TrueAt s w` | A sentence is necessary if the sentence is true at every possible situation. |
+| `CertainAt s w` (`FineGrained`) | `∀ e, F.mind e = F.mind (F.poss w) → F.holds e s` | At a possible situation, a sentence is certain for the person if the sentence holds at every epistemic situation with the same inner state. |
+| `KnowsAt s w` (`FineGrained`) | `TrueAt s w ∧ BelievesAt s w ∧ CertainAt s w` | At a possible situation, the person knows a sentence for certain if the sentence is true there, the person believes the sentence, and the sentence is certain for the person. |
+| `MeansNothingKnowable n` (`FineGrained`) | `∀ w, TrueAt n w ↔ ∀ u s, ¬ KnowsAt s u` | A sentence means "nothing can be known for certain" if, at every possible situation, the sentence is true exactly when no sentence is known for certain at any possible situation. |
+| `MeansHasBelief h` (`FineGrained`) | `∀ w, TrueAt h w ↔ ∃ s, BelievesAt s w` | A sentence means "I have a belief" at the possible situations if, at every possible situation, the sentence is true exactly when the person believes some sentence there. |
+| `NoImpossibleOptions F` (`FineGrained`) | `∀ w e, F.mind e = F.mind (F.poss w) → ∃ v, F.poss v = e` | No impossible option remains if every epistemic situation with the same inner state as a possible situation is itself a possible situation. |
+| `BeliefMeaningEverywhere h` (`FineGrained`) | `∀ e, F.holds e h ↔ ∃ s, F.bel (F.mind e) s` | The meaning of "I have a belief" holds everywhere if, at every epistemic situation, impossible ones included, the sentence holds exactly when the inner state there believes some sentence. |
+
 ## Main theorems
 
 | Lean name | Lean (statement, slightly abbreviated) | English |
@@ -133,3 +148,9 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `undermining_needs_bridge` | a frame where `T` is true and believed, every belief has status `S`, and `¬ Undermines T S` | Without the premise that the thesis undermines the status, nothing follows. |
 | `knowledge_norm_excludes_thesis` | `FollowsNorm (Knows C) w → ¬ Believes (KnowsNothing C) w` | Whoever believes only what they know with certainty cannot believe "I know nothing for certain". |
 | `lp_denial_compatible`, `lp_exclusion_iff` | `∃ x : LP, x.Accepted ∧ x.neg.Accepted`; `(x.neg.Accepted → ¬ x.Accepted) ↔ x ≠ .both` | In LP a claim and its negation can both be accepted; a denial excludes only where the value is not "both". |
+| `necessary_certain_of_noImpossibleOptions` | `NoImpossibleOptions F → NecessaryS s → CertainAt s w` | If no impossible option remains, every necessary sentence is certain. |
+| `fine_selfRefutation` | `NoImpossibleOptions F → MeansNothingKnowable n → BelievesAt n w → ¬ TrueAt n w` | If no impossible option remains, whoever believes a sentence meaning "nothing can be known for certain" believes something false. |
+| `fine_selfRefutation_fails` | in `escapeFrame`: the sentence means what it says, is necessary, believed and true; "2 + 2 = 4" is necessary and certain; an impossible option remains | Without that assumption the self-refutation fails, even though 2 + 2 = 4 is certain. |
+| `fine_cogito`, `fine_cogito_refutes` | `BeliefMeaningEverywhere h → BelievesAt h w → KnowsAt h w`; `… → MeansNothingKnowable n → ∀ v, ¬ TrueAt n v` | If the meaning of "I have a belief" holds everywhere, whoever believes "I have a belief" knows it for certain, and "nothing can be known for certain" is false, with no use of the first assumption. |
+| `fine_cogito_fails` | in `cogitoFailFrame`: the meaning of "I have a belief" fails at an impossible option; the person believes "I have a belief" without knowing it, and believes "nothing can be known for certain" truly | Without that assumption the cogito fails. |
+| `ofFrame_noImpossibleOptions`, `ofFrame_certain_iff` | `NoImpossibleOptions (ofFrame F0)`; `CertainAt (F := ofFrame F0) φ w ↔ internalCert φ w` | The main model is the special case in which no impossible option remains, and fine-grained certainty there is the hallucination reading. |

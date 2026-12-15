@@ -9,6 +9,7 @@ python3 -I - README.md docs/summary.md docs/translation-table.md docs/research.m
 import re, sys, glob
 aud = open("docs/axiom-audit.txt").read()
 thms = set(re.findall(r"^'Skepticism\.(.+?)' ", aud, re.M))
+thms |= {n.split(".")[-1] for n in thms}
 defs = set()
 for f in glob.glob("Skepticism/*.lean"):
     t = open(f).read()
@@ -17,7 +18,7 @@ defs |= {"LP.Accepted", "LP.neg", "LP"}
 ignore = {"sorry", "propext", "Classical.choice", "Quot.sound", "warningAsError", "lake build",
           "HumesLaw.Barrier.master", "repair_needs_bridge", "classification"}
 modules = {f.split("/")[-1][:-5] for f in glob.glob("Skepticism/*.lean")}
-fields = {"Sit", "Mind", "mind", "bel"}
+fields = {"Sit", "Mind", "mind", "bel", "Epi", "Sent", "poss", "holds"}
 bad = 0
 for d in sys.argv[1:]:
     for n in re.findall(r"`([^`\n]+)`", open(d).read()):

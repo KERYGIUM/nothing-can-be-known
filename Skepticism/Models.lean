@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026. Released under the MIT license.
 -/
-import Skepticism.Paraconsistent
+import Skepticism.FineGrained
 
 /-!
 # Non-vacuity: the hypotheses of every main theorem can hold together

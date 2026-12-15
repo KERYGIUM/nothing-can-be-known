@@ -309,7 +309,31 @@ a claim's negation rules the claim out exactly when the claim's value is not "bo
 [`lp_exclusion_iff`]. So whoever escapes by accepting contradictions can no longer use "you are
 wrong" to rule out "you are right".
 
-## 9. Checks
+## 9. A finer-grained model (proved)
+
+In the main model a claim is the set of situations in which the claim is true, so two necessary truths cannot differ in how certain they are. The finer-grained model in `Skepticism/FineGrained.lean` drops that identification. Its terms:
+
+- A fine-grained frame consists of the possible situations, the epistemic situations (the situations the person cannot rule out, some of which may be impossible), the sentences, the epistemic situation that each possible situation is, the person's inner state at each epistemic situation, which sentences hold at each epistemic situation, and what each inner state believes. [`FFrame`]
+- A sentence is true at a possible situation if the sentence holds at that situation. [`TrueAt`]
+- At a possible situation, the person believes a sentence if the person's inner state there includes believing the sentence. [`BelievesAt`]
+- A sentence is necessary if the sentence is true at every possible situation. [`NecessaryS`]
+- At a possible situation, a sentence is certain for the person if the sentence holds at every epistemic situation with the same inner state. [`CertainAt`]
+- At a possible situation, the person knows a sentence for certain if the sentence is true there, the person believes the sentence, and the sentence is certain for the person. [`KnowsAt`]
+- A sentence means "nothing can be known for certain" if, at every possible situation, the sentence is true exactly when no sentence is known for certain at any possible situation. [`MeansNothingKnowable`]
+- A sentence means "I have a belief" at the possible situations if, at every possible situation, the sentence is true exactly when the person believes some sentence there. [`MeansHasBelief`]
+- No impossible option remains if every epistemic situation with the same inner state as a possible situation is itself a possible situation. [`NoImpossibleOptions`]
+- The meaning of "I have a belief" holds everywhere if, at every epistemic situation, impossible ones included, the sentence holds exactly when the inner state there believes some sentence. [`BeliefMeaningEverywhere`]
+
+The results:
+
+- If no impossible option remains, every necessary sentence is certain [`necessary_certain_of_noImpossibleOptions`], and whoever believes a sentence meaning "nothing can be known for certain" believes something false [`fine_selfRefutation`].
+- If an impossible option remains, a person can believe "nothing can be known for certain" truly, even though 2 + 2 = 4 is certain for that person [`fine_selfRefutation_fails`].
+- If the meaning of "I have a belief" holds everywhere, impossible situations included, whoever believes "I have a belief" knows it for certain [`fine_cogito`], and "nothing can be known for certain" is false [`fine_cogito_refutes`]. This result does not use the assumption that no impossible option remains.
+- If the meaning of "I have a belief" fails at some impossible situation, the cogito can fail [`fine_cogito_fails`].
+- The main model is the special case in which no impossible option remains [`ofFrame_noImpossibleOptions`], and fine-grained certainty there is the hallucination reading of certainty [`ofFrame_certain_iff`].
+- The hypotheses of the two positive results can hold together [`fine_selfRefutation_hypotheses_consistent`, `fine_cogito_hypotheses_consistent`].
+
+## 10. Checks
 
 - No hypothesis set is contradictory: `Skepticism/Models.lean` gives, for each main theorem, a
   concrete case in which all of its hypotheses hold together; for theorems that state a

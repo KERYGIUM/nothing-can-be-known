@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 files=(Frame Core Scope Luminosity Necessity Probability Pyrrhonism Hedges Blocks Undermining
-       Paraconsistent Models)
+       Paraconsistent FineGrained Models)
 {
   echo '/-'
   echo 'Copyright (c) 2026. Released under the MIT license.'
@@ -24,9 +24,11 @@ files=(Frame Core Scope Luminosity Necessity Probability Pyrrhonism Hedges Block
   echo ''
   for f in "${files[@]}"; do
     echo "-- Skepticism/$f.lean"
+    ns="Skepticism"
+    if [[ "$f" == "FineGrained" ]]; then ns="Skepticism.Fine"; fi
     grep -E '^theorem [A-Za-z_.'"'"']+( |$)' "Skepticism/$f.lean" | sed -E 's/^theorem ([^ ]+).*/\1/' | while read -r n; do
-      echo "#print axioms Skepticism.$n"
-      echo "#assert_standard_axioms Skepticism.$n"
+      echo "#print axioms $ns.$n"
+      echo "#assert_standard_axioms $ns.$n"
     done
   done
 } > Skepticism/Axioms.lean

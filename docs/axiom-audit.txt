@@ -186,6 +186,19 @@
 'Skepticism.lp_denial_compatible' does not depend on any axioms
 'Skepticism.classical_denial_excludes' does not depend on any axioms
 'Skepticism.lp_exclusion_iff' depends on axioms: [propext]
+'Skepticism.Fine.necessary_certain_of_noImpossibleOptions' does not depend on any axioms
+'Skepticism.Fine.nothingKnowable_necessary' does not depend on any axioms
+'Skepticism.Fine.fine_selfRefutation' does not depend on any axioms
+'Skepticism.Fine.fine_cogito' does not depend on any axioms
+'Skepticism.Fine.fine_cogito_refutes' does not depend on any axioms
+'Skepticism.Fine.escape_nothing_known' does not depend on any axioms
+'Skepticism.Fine.fine_selfRefutation_fails' does not depend on any axioms
+'Skepticism.Fine.cogitoFail_nothing_known' does not depend on any axioms
+'Skepticism.Fine.fine_cogito_fails' does not depend on any axioms
+'Skepticism.Fine.fine_selfRefutation_hypotheses_consistent' does not depend on any axioms
+'Skepticism.Fine.fine_cogito_hypotheses_consistent' does not depend on any axioms
+'Skepticism.Fine.ofFrame_noImpossibleOptions' does not depend on any axioms
+'Skepticism.Fine.ofFrame_certain_iff' does not depend on any axioms
 'Skepticism.sk_believes_det' does not depend on any axioms
 'Skepticism.sk_believes_necessary' does not depend on any axioms
 'Skepticism.sk_believes_impossible' does not depend on any axioms

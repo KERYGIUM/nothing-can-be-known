@@ -401,6 +401,33 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.classical_denial_excludes
 #print axioms Skepticism.lp_exclusion_iff
 #assert_standard_axioms Skepticism.lp_exclusion_iff
+-- Skepticism/FineGrained.lean
+#print axioms Skepticism.Fine.necessary_certain_of_noImpossibleOptions
+#assert_standard_axioms Skepticism.Fine.necessary_certain_of_noImpossibleOptions
+#print axioms Skepticism.Fine.nothingKnowable_necessary
+#assert_standard_axioms Skepticism.Fine.nothingKnowable_necessary
+#print axioms Skepticism.Fine.fine_selfRefutation
+#assert_standard_axioms Skepticism.Fine.fine_selfRefutation
+#print axioms Skepticism.Fine.fine_cogito
+#assert_standard_axioms Skepticism.Fine.fine_cogito
+#print axioms Skepticism.Fine.fine_cogito_refutes
+#assert_standard_axioms Skepticism.Fine.fine_cogito_refutes
+#print axioms Skepticism.Fine.escape_nothing_known
+#assert_standard_axioms Skepticism.Fine.escape_nothing_known
+#print axioms Skepticism.Fine.fine_selfRefutation_fails
+#assert_standard_axioms Skepticism.Fine.fine_selfRefutation_fails
+#print axioms Skepticism.Fine.cogitoFail_nothing_known
+#assert_standard_axioms Skepticism.Fine.cogitoFail_nothing_known
+#print axioms Skepticism.Fine.fine_cogito_fails
+#assert_standard_axioms Skepticism.Fine.fine_cogito_fails
+#print axioms Skepticism.Fine.fine_selfRefutation_hypotheses_consistent
+#assert_standard_axioms Skepticism.Fine.fine_selfRefutation_hypotheses_consistent
+#print axioms Skepticism.Fine.fine_cogito_hypotheses_consistent
+#assert_standard_axioms Skepticism.Fine.fine_cogito_hypotheses_consistent
+#print axioms Skepticism.Fine.ofFrame_noImpossibleOptions
+#assert_standard_axioms Skepticism.Fine.ofFrame_noImpossibleOptions
+#print axioms Skepticism.Fine.ofFrame_certain_iff
+#assert_standard_axioms Skepticism.Fine.ofFrame_certain_iff
 -- Skepticism/Models.lean
 #print axioms Skepticism.sk_believes_det
 #assert_standard_axioms Skepticism.sk_believes_det

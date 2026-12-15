@@ -39,6 +39,16 @@ reading "I could not believe it and be wrong" (`infallibleCert_countsNecessary`)
   cannot differ in how certain they are. The only version of that reason the main model contains is
   the extreme standard on which nothing at all is certain (`hyperbolic_escape`). Result 1 does not
   depend on the premise of result 2.
+- A finer-grained model represents that reason directly. In the finer-grained model a claim is a
+  sentence, and the person may be unable to rule out situations that are in fact impossible, such
+  as a situation in which an unnoticed slip makes a false arithmetic claim look true. Result 2
+  holds there when no impossible option remains (`fine_selfRefutation`), and can fail otherwise,
+  even for a person to whom 2 + 2 = 4 is certain (`fine_selfRefutation_fails`). Result 1 holds there
+  whenever the meaning of "I have a belief" holds in every situation the person cannot rule out,
+  impossible ones included (`fine_cogito`, `fine_cogito_refutes`), and can fail if that meaning
+  fails in such a situation (`fine_cogito_fails`). Both conditions are stated as named assumptions,
+  `NoImpossibleOptions` and `BeliefMeaningEverywhere`. The main model is the special case in which
+  no impossible option remains (`ofFrame_noImpossibleOptions`).
 - Result 1 has its own limit. On the hallucination reading, the cogito needs situations that look
   the same from the inside to agree on what the person believes (`cogito_relational`). If a person
   cannot always tell from the inside what they believe, for example cannot tell believing from
@@ -148,8 +158,9 @@ hyperbolic standard the sentence can be believed truly (`hyperbolic_escape`); th
 that standard are listed above.
 
 These three positions are not refuted here. The project proves the price of each one. A person
-whose reason for doubting is that their own reasoning might be faulty falls outside what the main
-model can fully represent (result 3).
+whose reason for doubting is that their own reasoning might be faulty is treated in the
+finer-grained model: the self-refutation can fail for that person (`fine_selfRefutation_fails`),
+and the cogito route still applies under a named assumption (`fine_cogito_refutes`).
 
 ## The position examined
 
@@ -315,7 +326,7 @@ unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGive
 | Same, infallibility reading | Survives being believed. Falls for anyone who believes they have a belief, which a sincere "that is my belief" gives with one modus ponens. | 2 (given that inference) | `infallible_escape`; `cogito_refutes_infallible`, `retreat_refutes_infallible` |
 | Same, with a non-transitive "indistinguishable" (anti-luminosity) | Survives being believed. Falls for anyone who believes they have a belief. | 2 (given that belief) | `nonEquivalence_escape`; `cogito_refutes_relational` |
 | **Iterated retreat**: "I'm not certain even that I believe it" | Hallucination reading: "I believe that I believe it" and "I'm not certain I believe it" together imply "I don't believe it". Infallibility reading: survives. | 1 / survives | `second_retreat_collapses`, `retreat_known`; `infallible_report_not_known` |
-| **The root, held because one's own reasoning might be faulty** | Not fully represented: in the main model two necessary truths cannot differ in certainty, so the only version present is the hyperbolic standard below. The cogito route still applies. | — | `hyperbolic_escape`; `cogito_infallible` |
+| **The root, held because one's own reasoning might be faulty** | In the finer-grained model: survives being believed when an impossible option remains, even with 2 + 2 = 4 certain. The cogito route still refutes the root, provided the meaning of "I have a belief" holds in every option, impossible ones included. | 4 / 2 (given that assumption) | `fine_selfRefutation_fails`; `fine_cogito_refutes`, `fine_cogito_fails` |
 | **Hyperbolic standard**: not even necessary truths are certain | Survives. The hallucination premise cannot be its ground. On this standard N holds of everyone always, excludes no situation, and gets the same verdict for someone who cannot be wrong as for someone who believes an impossibility. | 4 | `hyperbolic_escape`; `not_touched_of_necessary`, `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`, `hyperbolic_ignores_error` |
 | **Restricted thesis**: "nothing I could be hallucinating about can be known for certain" | Survives; it is true by definition. Its costs are proved (see the escape routes below). | 4 | `restricted_thesis_true_internal`, `restricted_thesis_true_infallible`, `restricted_position_consistent` |
 | **Pyrrhonism**: suspend judgement on everything one's mind leaves open | Survives; it does not hold the thesis. Cost: it may not believe any claim about the world that its mind leaves open. | 3 | `urbane_pyrrhonian`, `rustic_pyrrhonian`, `pyrrhonist_no_open_belief` |
@@ -340,7 +351,7 @@ unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGive
 | **Raise the standard so that even logic is uncertain** | Survives (`hyperbolic_escape`). It cannot then appeal to hallucination as its ground (`not_touched_of_necessary`). N becomes true of everyone in every situation (`hyperbolic_thesis_true`), excludes no situation, as truths of logic also exclude none (`hyperbolic_rules_out_nothing`), and the standard no longer tells apart someone who cannot be wrong from someone who believes an impossibility (`hyperbolic_ignores_error`). |
 | **Retreat to a softer way of speaking** ("I'm unsure whether X", "it appears to me that X", "for all I can tell, X might be") | Whatever X is about, each hedge is a claim about oneself (`hedges_internal_for_every_claim`). Held truly, it is known for certain (`unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`), even when X is not (`tiger_contrast`), so N is false (`true_belief_about_self_refutes`). |
 | **Indistinguishability is not transitive (anti-luminosity)** | Saves only the first-person form, and only for someone who does not believe they have a belief (`nonEquivalence_escape`, `three_no_cogito`, `cogito_refutes_relational`). The root thesis still falls (`believing_cannotKnow_false_rel`). |
-| **"My own reasoning might be faulty"** | Not fully represented in the main model (result 3). The cogito route still applies (`cogito_infallible`). On an indistinguishability reading, the cogito needs indistinguishable situations to agree on what the person believes (`cogito_relational`, `cogito_needs_beliefPreserving`). |
+| **"My own reasoning might be faulty"** | In the finer-grained model, the self-refutation can fail (`fine_selfRefutation_fails`), and the cogito still refutes the root whenever the meaning of "I have a belief" holds in every option the person cannot rule out (`fine_cogito_refutes`, `fine_cogito_fails`). On an indistinguishability reading, the cogito needs indistinguishable situations to agree on what the person believes (`cogito_relational`, `cogito_needs_beliefPreserving`). |
 | **Simply accept the conclusion** | Classically: contradictory beliefs (`accepting_the_theorem`). In LP: denial stops excluding (`lp_denial_compatible`). |
 | **Hold oneself to believing only what is certain** | Then one cannot believe "I know nothing for certain" at all (`knowledge_norm_excludes_thesis`). |
 
@@ -358,8 +369,9 @@ Each item is a proved counterexample or limit.
 - **The second retreat survives on the infallibility reading** (`infallible_report_not_known`).
 - **In the main model, a claim is the set of situations in which the claim is true.** So every
   necessary truth is the same claim, and two necessary truths cannot differ in how certain they
-  are. Doubt that comes from possibly faulty reasoning about necessary matters is represented only
-  in its extreme form (`hyperbolic_escape`).
+  are. Doubt that comes from possibly faulty reasoning about necessary matters is represented in the
+  main model only in its extreme form (`hyperbolic_escape`). The finer-grained model in
+  `Skepticism/FineGrained.lean` removes this limit (`fine_selfRefutation_fails`, `fine_cogito`).
 - **On an indistinguishability reading, the cogito can fail** if indistinguishable situations
   disagree about what the person believes (`cogito_needs_beliefPreserving`).
 - **A standard on which nothing is certain makes the root thesis true and believable**
@@ -397,6 +409,7 @@ concedes ("I believe N") to what must then be true ("N is false")
 | `Skepticism/Hedges.lean` | Softer ways of speaking: every hedge, on every claim, is about oneself; the tigers example. |
 | `Skepticism/Undermining.lean` | Undermining theses (determinism, evolution) and their bridge premise. |
 | `Skepticism/Paraconsistent.lean` | The LP escape. |
+| `Skepticism/FineGrained.lean` | The finer-grained model: claims as sentences, impossible options, and the named assumptions each route needs. |
 | `Skepticism/Models.lean` | Non-vacuity: a model for the hypotheses of every main theorem. |
 | `Skepticism/Axioms.lean`, `Skepticism/AxiomCheck.lean` | Axiom audit; the build fails on any non-standard axiom or `sorry`. |
 | `docs/summary.md` | A plain-language summary of every result. |
